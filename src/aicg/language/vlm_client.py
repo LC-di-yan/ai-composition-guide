@@ -32,7 +32,6 @@ import yaml
 from ..observability import get_logger
 from ..schemas import CompositionResult, FrameSnapshot, TokenUsage
 from ..settings import LanguageConfig, PROJECT_ROOT
-from ..utils.image import encode_png_base64
 from .client import LLMClient
 
 log = get_logger("language.vlm")

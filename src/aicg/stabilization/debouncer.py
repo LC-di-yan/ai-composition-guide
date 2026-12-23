@@ -24,8 +24,6 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-
 from ..schemas import ActionCommand, ActionType, StabilizedCommand, SuppressReason
 from ..settings import StabilizationConfig
 

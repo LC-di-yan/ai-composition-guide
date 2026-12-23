@@ -39,7 +39,7 @@ from ..observability import (
     LatencyTracker,
     get_logger,
 )
-from ..schemas import ActionType, FrameSnapshot
+from ..schemas import FrameSnapshot
 from ..settings import Settings, get_settings
 from ..stabilization import CommandDebouncer
 from .frame_processor import FrameContext, FrameProcessor

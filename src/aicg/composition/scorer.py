@@ -35,7 +35,6 @@ from ..schemas import (
 )
 from ..schemas.perception import BBox
 from ..settings import ScoringConfig
-from ..utils.image import bbox_center, bbox_height, bbox_width
 from .candidate import Candidate, CandidateGenerator
 from .rules import (
     balance_score,
@@ -140,19 +139,18 @@ class HeuristicCompositionScorer:
         )
 
         if scored:
-            best_total, best_cand, best_subs = scored[0]
+            best_total, best_cand = scored[0][0], scored[0][1]
         else:
             # 无任何可评分候选（主体溢出）→ 诚实地把"当前构图"作为最优，
             # 并向上层透传溢出信号，由 differ 依据占比判定"需要后退"。
             best_total, best_cand = current_total, Candidate(bbox=subject_bbox, origin="current")
-            best_subs = current_subs
             degraded = True
 
         # 自洽性保护：最优框的评分不应低于当前构图。若发生（因候选空间受限
         # 或评分函数的非单调性），则以当前构图为准——给用户一个"更差"的
         # 建议是产品事故，宁可说"就这样挺好"。
         if best_total < current_total - 1e-9:
-            best_total, best_cand, best_subs = current_total, Candidate(bbox=subject_bbox, origin="current"), current_subs
+            best_total, best_cand = current_total, Candidate(bbox=subject_bbox, origin="current")
 
         pattern_name, pattern_conf = classify_pattern(subject_bbox, saliency, frame_shape)
         try:

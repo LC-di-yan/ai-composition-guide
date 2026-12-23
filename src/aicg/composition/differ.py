@@ -24,7 +24,7 @@ from dataclasses import dataclass
 
 from ..schemas import ActionCommand, ActionType, Urgency
 from ..schemas.perception import BBox
-from ..utils.image import bbox_center, bbox_height, bbox_width
+from ..utils.image import bbox_center, bbox_height
 
 # 差分方向判定阈值（归一化坐标）
 _DEFAULT_DEAD_ZONE = 0.035

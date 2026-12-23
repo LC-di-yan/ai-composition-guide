@@ -396,10 +396,10 @@ def classify_pattern(
                 right = arr[:, arr.shape[1] // 2 :][:, ::-1]
                 n = min(left.shape[1], right.shape[1])
                 if n > 0:
-                    l = left[:, :n].mean()
+                    left_mean = left[:, :n].mean()
                     r = right[:, :n].mean()
-                    denom = max(l + r, 1e-6)
-                    sym = 0.45 + 0.55 * (1.0 - abs(l - r) / denom)
+                    denom = max(left_mean + r, 1e-6)
+                    sym = 0.45 + 0.55 * (1.0 - abs(left_mean - r) / denom)
     conf["symmetric"] = sym
 
     # 对角线：主体框长宽比明显偏离 1 且倾斜（用框形状做代理）

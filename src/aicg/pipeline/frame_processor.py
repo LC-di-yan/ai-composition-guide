@@ -258,9 +258,6 @@ class FrameProcessor:
     # ------------------------------------------------------------------
     def _empty_composition(self, perception: PerceptionResult, note: str) -> CompositionResult:
         """构造降级的空构图结果（NFR-R2：无主体时给通用引导）。"""
-        subj_bbox = (
-            perception.primary_subject.bbox if perception.primary_subject else (0.34, 0.30, 0.66, 0.86)
-        )
         default_bbox = (0.34, 0.30, 0.66, 0.86)
         return CompositionResult(
             composition_score=0.0,

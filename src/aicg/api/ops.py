@@ -24,7 +24,7 @@ from fastapi import APIRouter
 from fastapi.responses import JSONResponse, PlainTextResponse
 
 from ..observability import get_logger
-from .app import API_VERSION, AppState
+from .app import AppState
 from .session_store import MAX_SESSIONS
 
 log = get_logger("api.ops")
@@ -77,7 +77,7 @@ def build_ops_router(state: AppState) -> APIRouter:
             backend = state.perception.name
             lines.append("# HELP aicg_perception_ready 感知后端是否可用")
             lines.append("# TYPE aicg_perception_ready gauge")
-            lines.append(f"aicg_perception_ready 1")
+            lines.append("aicg_perception_ready 1")
             lines.append("# HELP aicg_perception_info 感知后端信息")
             lines.append("# TYPE aicg_perception_info gauge")
             lines.append(f'aicg_perception_info{{backend="{backend}"}} 1')
