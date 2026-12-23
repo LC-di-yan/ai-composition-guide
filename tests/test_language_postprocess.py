@@ -12,8 +12,6 @@
 
 from __future__ import annotations
 
-import pytest
-
 from aicg.language import PersonaAssets, VlmClient, build_facts
 from aicg.language.tts import NullTtsEngine, build_tts_engine
 from aicg.postprocess import FilterRecommender

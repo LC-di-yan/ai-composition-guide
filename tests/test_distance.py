@@ -100,7 +100,6 @@ class TestDegradation:
 class TestAdvice:
     def test_in_range_flag(self, est):
         """落在建议区间内时 is_in_range=True。"""
-        cfg = est.cfg
         h = 0.70  # 约 2m，落在 1.2~4.5 内
         r = est.estimate(_box_of_height(h))
         assert r.is_in_range is True

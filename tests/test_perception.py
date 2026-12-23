@@ -19,7 +19,7 @@ import pytest
 
 from aicg.perception import RulePerception, build_perception
 from aicg.perception.base import BasePerception, SubjectSelector
-from aicg.schemas import PerceptionResult, Subject, SubjectSource
+from aicg.schemas import PerceptionResult
 
 
 # ---------------------------------------------------------------------------

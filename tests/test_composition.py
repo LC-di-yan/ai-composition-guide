@@ -16,7 +16,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from aicg.composition.candidate import _OCCUPANCY_TARGETS, Candidate, CandidateGenerator
+from aicg.composition.candidate import _OCCUPANCY_TARGETS, CandidateGenerator
 from aicg.composition.rules import (
     balance_score,
     classify_pattern,

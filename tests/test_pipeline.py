@@ -12,7 +12,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from aicg.camera.base import Frame, FrameSource
+from aicg.camera.base import Frame
 from aicg.perception.base import BasePerception
 from aicg.pipeline import FrameContext, FrameProcessor, GuidingLoop
 from aicg.pipeline.guiding_loop import _ListSource
