@@ -134,12 +134,15 @@ def snapshot_to_response(snapshot: FrameSnapshot) -> dict[str, Any]:
     if snapshot.calibration is not None:
         cal = snapshot.calibration
         payload["calibration"] = {
-            "method": cal.method.value if hasattr(cal.method, "value") else str(cal.method),
-            "current_distance_m": getattr(cal, "current_distance_m", None),
-            "ideal_distance_m": getattr(cal, "ideal_distance_m", None),
-            "advice": getattr(cal, "advice", None),
-            "confidence": getattr(cal, "confidence", None),
-            "degraded": getattr(cal, "degraded", False),
+            "method": cal.estimation_method.value,
+            "current_distance_m": cal.current_distance_m,
+            "min_distance_m": cal.min_distance_m,
+            "max_distance_m": cal.max_distance_m,
+            "position_ratio": cal.position_ratio,
+            "is_in_range": cal.is_in_range,
+            "advice": cal.advice_text,
+            "error_margin_m": cal.error_margin,
+            "degraded": cal.degraded,
         }
     return payload
 
