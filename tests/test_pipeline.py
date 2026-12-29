@@ -110,6 +110,20 @@ class TestFrameProcessor:
         assert snap.composition.best_bbox is not None
         assert snap.command.command.action in set(ActionType)
 
+    def test_candidate_generator_wired_from_config(self, settings_factory):
+        """候选框生成器必须从 ``composition.candidate`` 配置构造并透传给评分器。"""
+        cfg = settings_factory()
+        proc = FrameProcessor(StubPerception(), cfg)
+        gen = proc.scorer.generator
+        cand = cfg.composition.candidate
+        assert gen.min_area_ratio == cand.min_area_ratio
+        assert gen.max_area_ratio == cand.max_area_ratio
+        assert gen.grid_x == cand.grid_x
+        assert gen.grid_y == cand.grid_y
+        assert gen.min_aspect == cand.min_aspect
+        assert gen.max_aspect == cand.max_aspect
+        assert proc.scorer.top_k == cand.top_k
+
     def test_latency_breakdown_populated(self, settings_factory):
         """延迟分解各阶段必须被填充，且 total 为各阶段之和。"""
         cfg = settings_factory()

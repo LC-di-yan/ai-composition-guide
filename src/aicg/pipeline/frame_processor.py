@@ -91,8 +91,19 @@ class FrameProcessor:
         self.perception = perception
         self.settings = settings
         comp = settings.composition
-        self.generator = generator or CandidateGenerator(comp.candidate)
-        self.scorer = scorer or HeuristicCompositionScorer(comp.scoring)
+        self.generator = generator or CandidateGenerator(
+            min_area_ratio=comp.candidate.min_area_ratio,
+            max_area_ratio=comp.candidate.max_area_ratio,
+            grid_x=comp.candidate.grid_x,
+            grid_y=comp.candidate.grid_y,
+            min_aspect=comp.candidate.min_aspect,
+            max_aspect=comp.candidate.max_aspect,
+        )
+        self.scorer = scorer or HeuristicCompositionScorer(
+            scoring=comp.scoring,
+            candidate_gen=self.generator,
+            top_k=comp.candidate.top_k,
+        )
         # [D-10 修复 2026-09-29] 差分层的目标占比与容差**必须**与评分层同源：
         # 二者都在回答"理想的构图长什么样"，如果各存一份字面量，就会再次
         # 分裂出"评分器认为 0.55 最好、差分层却按 0.68 判断距离"的矛盾。
