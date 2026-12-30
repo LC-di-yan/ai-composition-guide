@@ -205,6 +205,7 @@ def main() -> int:
     ap.add_argument("--annotations", default=str(DEFAULT_ANNOTATIONS),
                     help="标注集 JSON 路径")
     ap.add_argument("--backend", default=None, choices=["auto", "rule", "yolo"])
+    ap.add_argument("--config", default=None, help="自定义配置文件路径")
     ap.add_argument("--out", default=None, help="结果输出路径（JSON）")
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()
@@ -222,11 +223,11 @@ def main() -> int:
         )
         return 2
 
-    cfg = load_settings()
+    cfg = load_settings(args.config)
     if args.backend:
-        from aicg.settings import load_settings as _ls
-
-        cfg = _ls(overrides={"perception.backend": args.backend})
+        cfg = load_settings(
+            args.config, overrides={"perception.backend": args.backend}
+        )
     perception = perception_from_settings(cfg)
     perception.warmup((270, 480))
     scorer = HeuristicCompositionScorer(cfg.composition.scoring)

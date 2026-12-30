@@ -140,6 +140,14 @@ class TestScoreErrors:
 
 
 class TestEval:
+    def test_eval_config_flag_matches_script(self):
+        """CLI 转发的 ``--config`` 必须被评估脚本接受（历史 bench 参数名不一致教训）。"""
+        script = PROJECT_ROOT / "scripts" / "evaluate_composition.py"
+        if not script.exists():
+            pytest.skip("评估脚本尚未存在")
+        text = script.read_text(encoding="utf-8")
+        assert "--config" in text
+
     def test_eval_missing_script_gives_clear_message(self, capsys):
         """eval 依赖尚未产出的标注数据集，应明确说明而非静默失败。"""
         script = PROJECT_ROOT / "scripts" / "evaluate_composition.py"
