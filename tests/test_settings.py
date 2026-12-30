@@ -76,6 +76,27 @@ class TestLoadSettingsOverride:
         assert cfg.perception.backend == "auto"
 
 
+class TestConfigPathEnv:
+    """``AICG_CONFIG`` 环境变量兜底（``serve --config`` 链路回归锁定）。"""
+
+    def test_env_config_path_used(self, monkeypatch, tmp_path):
+        """未显式传路径时，应读取 ``AICG_CONFIG`` 指向的配置文件。"""
+        custom = tmp_path / "custom.yaml"
+        custom.write_text("perception:\n  backend: rule\n", encoding="utf-8")
+        monkeypatch.setenv("AICG_CONFIG", str(custom))
+        cfg = load_settings()
+        assert cfg.perception.backend == "rule"
+
+    def test_explicit_path_wins_over_env(self, monkeypatch, tmp_path):
+        """显式 ``config_path`` 必须覆盖环境变量。"""
+        other = tmp_path / "other.yaml"
+        other.write_text("perception:\n  backend: yolo\n", encoding="utf-8")
+        monkeypatch.setenv("AICG_CONFIG", str(other))
+        explicit = tmp_path / "explicit.yaml"  # 不存在：回退默认值，不读 env
+        cfg = load_settings(explicit)
+        assert cfg.perception.backend == "auto"
+
+
 class TestEffectiveBackend:
     """后端解析逻辑。"""
 

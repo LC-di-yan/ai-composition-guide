@@ -562,7 +562,14 @@ def load_settings(
     ``overrides`` 同时支持嵌套字典与扁平点号键：
     ``{"perception": {"backend": "rule"}}`` 与 ``{"perception.backend": "rule"}``
     等价。
+
+    配置文件路径优先级：显式 ``config_path`` > 环境变量 ``AICG_CONFIG``
+    > 内置 ``configs/default.yaml``。环境变量兜底与 ``AICG_RETRIEVAL_URI``
+    同属"进程启动期注入路径"的约定：``aicg serve --config <path>`` 把路径
+    写进环境变量，由本处读取，避免服务工厂用无参单例回落到默认配置。
     """
+    if config_path is None:
+        config_path = os.environ.get("AICG_CONFIG")
     path = Path(config_path) if config_path else DEFAULT_CONFIG_PATH
     raw: dict[str, Any] = {}
     if path.exists():
