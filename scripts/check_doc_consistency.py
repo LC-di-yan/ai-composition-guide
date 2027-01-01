@@ -62,7 +62,7 @@ EXCLUDE_PARTS = {
 # 基线文件缺失/损坏时退回内置值，并明确告警——宁可噪音提醒，也不能让门禁静默失效。
 # ---------------------------------------------------------------------------
 _COUNTS_PATH = PROJECT_ROOT / "scripts" / "test_counts.json"
-_FALLBACK_COUNTS = {"passed": 367, "collected": 374, "skipped": 7}
+_FALLBACK_COUNTS = {"passed": 370, "collected": 377, "skipped": 7}
 
 
 def _load_test_counts() -> dict:

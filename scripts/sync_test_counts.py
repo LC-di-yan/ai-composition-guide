@@ -70,7 +70,7 @@ def _load_baseline() -> dict:
             return json.loads(BASELINE.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
             print(f"[warn] 基线文件读不出来（{exc}），退回内置默认值", file=sys.stderr)
-    return {"passed": 363, "collected": 370, "skipped": 7}
+    return {"passed": 370, "collected": 377, "skipped": 7}
 
 
 def _iter_docs():
