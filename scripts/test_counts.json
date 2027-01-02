@@ -3,7 +3,7 @@
   "passed": 370,
   "collected": 377,
   "skipped": 7,
-  "note": "6 项 skipped 是未设 AICG_RETRIEVAL_URI 时跳过的真实 Milvus 集成用例",
+  "note": "7 项 skipped = 6 项未设 AICG_RETRIEVAL_URI 时跳过的真实 Milvus 集成用例（tests/test_retrieval_integration.py）+ 1 项 TestEval 互斥用例（tests/test_cli.py）",
   "updated": "2026-09-29",
   "source": "python -m pytest -q 实测输出"
 }
